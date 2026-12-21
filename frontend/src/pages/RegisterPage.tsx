@@ -5,6 +5,7 @@ import { ApiError } from '../api/contracts'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
 import { alternativeFor, findOffer, fitsAge } from '../data/offers'
+import { offerPhoto } from '../data/photos'
 import { getSource } from '../data/source'
 import { BirthDateField, TextField } from '../features/registration/Fields'
 import { toFormErrors, toSummary } from '../features/registration/serverErrors'
@@ -159,6 +160,7 @@ export function RegisterPage() {
         <section className="chosen" aria-label="اختيارك">
           {offer ? (
             <>
+              <img className="chosen-photo" src={offerPhoto(offer.id)} alt="" width="960" height="720" />
               <p>
                 <strong>{offer.name}</strong>
                 <span>

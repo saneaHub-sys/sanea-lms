@@ -404,6 +404,38 @@
   font-size: 1.12rem;
 }
 
+/* Photos */
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.camp-photo {
+  aspect-ratio: 4 / 3;
+  border-block-end: 10px solid var(--cyan);
+}
+
+.camp-photo-terminal {
+  border-color: var(--yellow);
+}
+
+.camp-photo-room {
+  border-color: var(--purple);
+}
+
+.session-photo {
+  aspect-ratio: 21 / 9;
+  margin-block-start: 32px;
+}
+
+.family-photo {
+  aspect-ratio: 3 / 2;
+  margin-block-end: 28px;
+}
+
 /* Camps */
 .camps {
   display: grid;
@@ -792,6 +824,10 @@
 
   .stage {
     padding: 14px;
+  }
+
+  .session-photo {
+    aspect-ratio: 4 / 3;
   }
 
   .seg {

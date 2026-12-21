@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
 import { findOffer } from '../data/offers'
+import { offerPhoto } from '../data/photos'
 import { whatsappLink } from '../data/whatsapp'
 
 export function RegisterDonePage() {
@@ -20,6 +21,7 @@ export function RegisterDonePage() {
         </div>
       </header>
       <main className="wrap narrow message-page">
+        {offer && <img className="done-photo" src={offerPhoto(offer.id)} alt="" width="960" height="720" />}
         <h1>حسابك جاهز</h1>
         <p>
           هتدخل بالإيميل ده: <bdi className="email">{state.email}</bdi>

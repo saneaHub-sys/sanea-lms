@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Build } from '../components/Builds'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
 import {
@@ -11,6 +10,7 @@ import {
   PROGRAMS,
   areCampsOpen,
 } from '../data/offers'
+import { FAMILY_PHOTO, WORKSHOP_PHOTO, offerPhoto } from '../data/photos'
 import { whatsappLink } from '../data/whatsapp'
 import { Picker } from '../features/picker/Picker'
 
@@ -115,9 +115,14 @@ export function LandingPage() {
               <ul className="camps">
                 {CAMPS.map((camp) => (
                   <li key={camp.id} className="camp">
-                    <div className={`stage stage-${camp.build}`}>
-                      <Build id={camp.build} />
-                    </div>
+                    <img
+                      className={`photo camp-photo camp-photo-${camp.build}`}
+                      src={offerPhoto(camp.id)}
+                      alt=""
+                      width="960"
+                      height="720"
+                      loading="lazy"
+                    />
                     <div className="camp-body">
                       <p className="camp-age">
                         من {camp.minAge} لـ {camp.maxAge} سنة
@@ -146,6 +151,14 @@ export function LandingPage() {
           <div className="wrap">
             <h2>ساعتين، وتطلع بحاجة جديدة شغالة</h2>
             <p className="section-intro">أطول وقت في السيشن للبناء، مش للشرح.</p>
+            <img
+              className="photo session-photo"
+              src={WORKSHOP_PHOTO}
+              alt=""
+              width="1680"
+              height="720"
+              loading="lazy"
+            />
             <div className="session-bar" aria-hidden="true">
               {SESSION_STEPS.map((step, index) => (
                 <span key={step.name} style={{ flexGrow: step.minutes }} className={`seg seg-${index + 1}`}>
@@ -281,6 +294,7 @@ export function LandingPage() {
               </article>
             </div>
             <div className="questions">
+              <img className="photo family-photo" src={FAMILY_PHOTO} alt="" width="1080" height="720" loading="lazy" />
               <h3>أسئلة الأهالي</h3>
               {QUESTIONS.map(({ q, a }) => (
                 <details key={q}>

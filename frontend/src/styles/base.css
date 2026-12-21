@@ -246,6 +246,16 @@ button {
   padding-block: 72px;
 }
 
+.done-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-block-end: 28px;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
 .message-page h1 {
   margin-block-end: 12px;
   font-size: 2rem;

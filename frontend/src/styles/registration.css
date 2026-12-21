@@ -18,6 +18,18 @@
   color: #fff;
 }
 
+.chosen p {
+  flex: 1;
+}
+
+.chosen-photo {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
 .chosen strong {
   display: block;
   font-family: var(--display);
