@@ -1,6 +1,7 @@
 /**
  * Everything the pages say about camps and programs. Change facts here only.
  * A null price has not been approved yet, and the pages say so to the visitor.
+ * Say what students finish with, never how sessions or levels are taught.
  */
 export type BuildId = 'robot' | 'game' | 'scanner' | 'terminal' | 'room' | 'website'
 
@@ -10,18 +11,25 @@ export interface Offer {
   name: string
   minAge: number
   maxAge: number
-  /** What the student walks away with, in one line. */
-  outcome: string
   when: string
   where: string
 }
 
 export interface Camp extends Offer {
   kind: 'camp'
+  /** What the student walks away with, in one line. */
+  outcome: string
   build: BuildId
-  steps: string[]
   nextProgramId: ProgramId
   nextModule: string
+}
+
+export interface Program extends Offer {
+  kind: 'program'
+  /** One finished product per level, module or term, in order. */
+  products: string[]
+  /** Lowest and highest price in EGP per month. */
+  monthlyPrice: [number, number] | null
 }
 
 export type ProgramId = 'discover' | 'fundamentals' | 'embedded-iot' | 'web'
@@ -46,7 +54,6 @@ export const CAMPS: Camp[] = [
     when: CAMP_DATES,
     where: ONLINE_OR_IN_PERSON,
     build: 'robot',
-    steps: ['قصة', 'لعبة', 'AI', 'أبلكيشن', 'موقع', 'روبوت'],
     nextProgramId: 'discover',
     nextModule: 'Discover، المستوى 1',
   },
@@ -56,11 +63,10 @@ export const CAMPS: Camp[] = [
     name: 'كامب أول برنامج',
     minAge: 14,
     maxAge: 19,
-    outcome: 'برنامج طلبات للكانتين، مكتوب C++ من الصفر',
+    outcome: 'برنامج بياخد طلبات الكانتين ويحسبها',
     when: CAMP_DATES,
     where: ONLINE_OR_IN_PERSON,
     build: 'terminal',
-    steps: ['المنيو', 'الطلب', 'الحساب', 'الأخطاء', 'حفظ المبيعات', 'العرض'],
     nextProgramId: 'fundamentals',
     nextModule: 'Fundamentals Basic',
   },
@@ -70,26 +76,39 @@ export const CAMPS: Camp[] = [
     name: 'كامب الأوضة الذكية',
     minAge: 15,
     maxAge: 19,
-    outcome: 'أوضة بتسمعك: صقفة واحدة والنور يولع',
+    outcome: 'ماكيت أوضة: نور وباب وإنذار من موبايلك',
     when: CAMP_DATES,
     where: 'حضوري أو هايبرد، والكيت علينا',
     build: 'room',
-    steps: ['نور', 'باب وإنذار', 'تسجيل صوت', 'تدريب AI', 'كاميرا بتفرز', 'العرض'],
     nextProgramId: 'embedded-iot',
     nextModule: 'Embedded & IoT، الترم الأول',
   },
 ]
 
-export const PROGRAMS: Record<ProgramId, Offer> = {
+/** Announced only: registration for these is not open yet. */
+export const SUMMER_CAMPS = [
+  { name: 'كامب الويب', outcome: 'موقع تسجيل لحفلة أو إيفنت، شغال بلينك' },
+  { name: 'كامب البرمجة المتقدمة', outcome: 'سيرفر محل بيعرف المخزون ويستقبل الطلبات' },
+]
+
+export const PROGRAMS: Record<ProgramId, Program> = {
   discover: {
     id: 'discover',
     kind: 'program',
     name: 'SANEA Discover',
     minAge: 10,
     maxAge: 13,
-    outcome: 'من أول لعبة على Scratch لحد روبوت بيفكر',
     when: MODULES_START,
     where: ONLINE_OR_IN_PERSON,
+    products: [
+      'لعبة أو قصة تفاعلية من تأليفك',
+      'لعبة بمراحل وسكور ووقت',
+      'موديل AI بيعرف نوع المخلفات من الصورة',
+      'أبلكيشن سكانر للمخلفات',
+      'موقع توعية فيه AI شغال',
+      'روبوت بيشوف النوع بكاميرا الموبايل ويفرزه',
+    ],
+    monthlyPrice: [600, 950],
   },
   fundamentals: {
     id: 'fundamentals',
@@ -97,9 +116,13 @@ export const PROGRAMS: Record<ProgramId, Offer> = {
     name: 'Software Engineering Fundamentals',
     minAge: 14,
     maxAge: 19,
-    outcome: 'تكتب برامج C++ منظمة وتختبرها بنفسك',
     when: MODULES_START,
     where: ONLINE_OR_IN_PERSON,
+    products: [
+      'سيستم كاشير بخصومات وتقرير آخر اليوم',
+      'سيرفر متجر بيحدّث أسعاره من النت',
+    ],
+    monthlyPrice: null,
   },
   'embedded-iot': {
     id: 'embedded-iot',
@@ -107,9 +130,14 @@ export const PROGRAMS: Record<ProgramId, Offer> = {
     name: 'SANEA Embedded & IoT',
     minAge: 14,
     maxAge: 19,
-    outcome: 'أجهزة بتحس باللي حواليها وتتصل بالإنترنت',
     when: MODULES_START,
     where: ONLINE_OR_IN_PERSON,
+    products: [
+      'اختراع من فكرتك، زي جراج ذكي أو روبوت بيتفادى العقبات',
+      'قفل بيفتح بكارت وشغال ببطارية',
+      'جهاز بيتابع الزرع ويبعتلك تنبيه على الموبايل',
+    ],
+    monthlyPrice: [1000, 1300],
   },
   web: {
     id: 'web',
@@ -117,22 +145,16 @@ export const PROGRAMS: Record<ProgramId, Offer> = {
     name: 'SANEA Web',
     minAge: 14,
     maxAge: 19,
-    outcome: 'مواقع كاملة شغالة على الإنترنت',
     when: 'بعد Fundamentals Basic',
     where: ONLINE_OR_IN_PERSON,
+    products: [
+      'موقع شخصي بأعمالك، شغال بلينك',
+      'تطبيق ينظم مهام فريق المدرسة',
+      'موقع حجز ملاعب بحسابات ودفع تجريبي',
+    ],
+    monthlyPrice: null,
   },
 }
-
-export const DISCOVER_LEVELS = [
-  { name: 'أساسيات Scratch', builds: 'لعبة أو قصة تفاعلية كاملة', price: 600 },
-  { name: 'Scratch المتقدم', builds: 'لعبة بمراحل وسكور ووقت', price: 650 },
-  { name: 'مستكشف الـ AI', builds: 'موديل بيعرف نوع المخلفات من الصورة', price: 750 },
-  { name: 'موبايل + AI', builds: 'أبلكيشن سكانر للمخلفات', price: 800 },
-  { name: 'ويب + AI', builds: 'موقع توعية فيه AI شغال', price: 800 },
-  { name: 'روبوت + AI + موبايل', builds: 'روبوت فرز بيتحكم فيه موبايلك', price: 950 },
-]
-
-export const EMBEDDED_TERM_PRICES = [1000, 1200, 1300]
 
 const ALL_OFFERS: (Camp | Offer)[] = [...CAMPS, ...Object.values(PROGRAMS)]
 

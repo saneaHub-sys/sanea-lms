@@ -1,4 +1,4 @@
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
 import { findOffer } from '../data/offers'
@@ -11,7 +11,6 @@ export function RegisterDonePage() {
   if (!state?.email) return <Navigate to="/register" replace />
 
   const offer = findOffer(state.offerId ?? null)
-  const whatsapp = whatsappLink(offer)
 
   return (
     <>
@@ -29,18 +28,12 @@ export function RegisterDonePage() {
         <h2>فاضل إيه؟</h2>
         <ol className="next-steps">
           <li>{offer ? `اختيارك: ${offer.name}، ${offer.when}.` : 'اختار الكامب أو البرنامج.'}</li>
-          <li>ادفع بإنستاباي أو فودافون كاش أو تحويل بنكي، وارفع صورة الإيصال.</li>
-          <li>فريق صانع بيراجع الإيصال، وبعدها مكانك بيتأكد.</li>
+          <li>ابعتلنا على واتساب، وهنأكد معاك السعر والمكان.</li>
+          <li>ادفع بإنستاباي أو فودافون كاش أو تحويل بنكي، وابعت صورة الإيصال في نفس الشات.</li>
         </ol>
-        {whatsapp ? (
-          <a className="button" href={whatsapp} target="_blank" rel="noreferrer">
-            كمّل معانا على واتساب
-          </a>
-        ) : (
-          <Link className="button" to={offer ? '/' : '/#picker'}>
-            {offer ? 'ارجع للصفحة الرئيسية' : 'اختار هتبني إيه'}
-          </Link>
-        )}
+        <a className="button" href={whatsappLink(offer)} target="_blank" rel="noreferrer">
+          كمّل معانا على واتساب
+        </a>
       </main>
     </>
   )

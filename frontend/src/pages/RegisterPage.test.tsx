@@ -106,6 +106,9 @@ it('carries the chosen camp through every step to the server and the last page',
 
   expect(await screen.findByRole('heading', { name: 'حسابك جاهز' })).toBeInTheDocument()
   expect(screen.getByText(/Mini Maker Camp/)).toBeInTheDocument()
+  const whatsapp = screen.getByRole<HTMLAnchorElement>('link', { name: 'كمّل معانا على واتساب' })
+  expect(whatsapp.href).toMatch(/^https:\/\/wa\.me\/201032430521\?/)
+  expect(decodeURIComponent(whatsapp.href)).toContain('Mini Maker Camp')
   expect(register.mock.calls[0][0].interest.offerId).toBe('mini-maker-camp')
 })
 

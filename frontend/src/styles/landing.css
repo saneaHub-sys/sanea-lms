@@ -1,21 +1,115 @@
-/* Drawings: navy lines with one orange part, always on a bright stage. */
+/* Drawings: navy lines with one orange part, always on a soft stage. */
 .stage {
   display: grid;
   place-items: center;
   padding: 24px;
   border-radius: 28px;
-  background: var(--cyan);
+  background: var(--blue);
   transition: background-color 0.3s;
 }
 
 .stage-game,
 .stage-terminal {
-  background: var(--yellow);
+  background: var(--peach);
 }
 
-.stage-scanner,
+/* The night room fills its stage. */
 .stage-room {
-  background: var(--purple);
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.build.scene {
+  --pale: #dfe8f4;
+  --glow: #ffe6c2;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.scene .wall {
+  fill: #5f7ca6;
+  transition: fill 0.3s;
+}
+
+.scene.lit .wall {
+  fill: #a9c0de;
+}
+
+.scene .floor {
+  fill: #4c6892;
+  transition: fill 0.3s;
+}
+
+.scene.lit .floor {
+  fill: #7f9cc3;
+}
+
+.scene .sky {
+  fill: #3f5f91;
+}
+
+.scene .pale,
+.scene .bulb {
+  fill: var(--pale);
+}
+
+.scene .window-bars,
+.scene .window-frame {
+  fill: none;
+  stroke: var(--pale);
+  stroke-width: 8;
+}
+
+.scene .window-frame {
+  stroke-width: 12;
+}
+
+.scene .light {
+  fill: var(--glow);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scene.lit .light {
+  opacity: 1;
+}
+
+.scene.lit .bulb {
+  fill: var(--glow);
+}
+
+.scene .white-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.scene .thin {
+  stroke-width: 6;
+}
+
+.scene .screen-text {
+  stroke: var(--glow);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.light-switch {
+  position: absolute;
+  inset-block-end: 18px;
+  inset-inline-end: 18px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy-deep);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .build {
@@ -76,7 +170,7 @@
   stroke-linejoin: round;
 }
 
-/* Inside the dark phone and the lamp glow the same strokes turn orange. */
+/* On the dark phone the same strokes turn orange. */
 .stage-scanner .scan {
   stroke: var(--orange);
 }
@@ -204,12 +298,10 @@
 /* Hero and picker */
 .hero {
   padding-block: 40px 72px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--sky);
 }
 
 .hero h1 {
-  color: #fff;
   font-size: clamp(2.7rem, 1.6rem + 5vw, 5rem);
   line-height: 1.25;
 }
@@ -225,8 +317,17 @@
 
 .lead-text {
   max-width: 36em;
-  margin-block: 16px 32px;
+  margin-block: 16px 8px;
   font-size: 1.2rem;
+}
+
+.parent-link {
+  margin-block-end: 28px;
+}
+
+.parent-link a {
+  color: var(--navy);
+  text-underline-offset: 6px;
 }
 
 .picker {
@@ -311,7 +412,7 @@
 }
 
 .chip input:focus-visible + span {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--navy);
   outline-offset: 2px;
 }
 
@@ -390,6 +491,10 @@
   padding-block: 80px;
 }
 
+.section-sky {
+  background: var(--sky);
+}
+
 .section-tint {
   background: var(--tint);
 }
@@ -415,25 +520,28 @@
 
 .camp-photo {
   aspect-ratio: 4 / 3;
-  border-block-end: 10px solid var(--cyan);
+  border-block-end: 10px solid var(--blue);
 }
 
 .camp-photo-terminal {
-  border-color: var(--yellow);
+  border-color: var(--peach);
 }
 
 .camp-photo-room {
-  border-color: var(--purple);
+  border-color: var(--blue);
 }
 
-.session-photo {
-  aspect-ratio: 21 / 9;
-  margin-block-start: 32px;
+.halves .photo {
+  height: 100%;
+  max-height: 480px;
 }
 
-.family-photo {
-  aspect-ratio: 3 / 2;
-  margin-block-end: 28px;
+/* A text column beside a photo */
+.halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 56px;
 }
 
 /* Camps */
@@ -470,22 +578,13 @@
   font-weight: 600;
 }
 
-.camp-steps,
-.camp-where {
-  margin-block-start: 8px;
-}
-
-.camp-steps {
-  color: var(--muted);
-}
-
 .camp .button {
   align-self: stretch;
   margin-block-start: auto;
 }
 
 .camp-where {
-  margin-block-end: 18px;
+  margin-block: 8px 18px;
 }
 
 .deadline {
@@ -494,63 +593,38 @@
   font-weight: 600;
 }
 
-/* Session: segment widths are the real minutes */
-.section-navy {
-  background: var(--navy);
-  color: #fff;
+.summer {
+  margin-block-start: 28px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--tint);
 }
 
-.section-navy h2,
-.section-navy h3 {
-  color: #fff;
+.summer h3 {
+  font-size: 1.3rem;
 }
 
-.session-bar {
-  display: flex;
-  gap: 4px;
-  margin-block: 36px 32px;
+/* How SANEA differs */
+.differences {
+  display: grid;
+  gap: 22px;
+  margin-block-start: 24px;
 }
 
-.seg {
-  flex-basis: 0;
-  min-width: 0;
-  padding-block: 14px;
-  border-radius: 8px;
-  background: var(--cyan);
-  color: var(--navy-deep);
+.differences s {
+  display: block;
+  color: var(--muted);
+  font-size: 1.15rem;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+}
+
+.differences strong {
+  color: var(--navy);
   font-family: var(--display);
-  font-size: 1.2rem;
+  font-size: 1.75rem;
   font-weight: 800;
   line-height: 1.4;
-  text-align: center;
-}
-
-.seg-4 {
-  background: var(--orange);
-}
-
-.session-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px 40px;
-}
-
-.session-steps h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: 1.4rem;
-}
-
-.session-steps .step-4 h3 {
-  color: var(--orange);
-}
-
-.minutes {
-  color: #c9d4ea;
-  font-family: 'Rubik Variable', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 400;
 }
 
 /* Programs */
@@ -574,37 +648,53 @@
   margin-block-start: 18px;
 }
 
-.levels li {
+/* Numbered finished products, one per level, module or term */
+.products {
+  counter-reset: product;
+}
+
+.products li {
+  counter-increment: product;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  padding-block: 12px;
+  gap: 14px;
+  padding-block: 8px;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
-.levels li + li {
-  border-block-start: 1px solid var(--line);
-}
-
-.level-number {
+.products li::before {
+  content: counter(product);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--navy);
-  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: var(--navy-deep);
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
-.levels li:last-child .level-number {
+.products li:last-child::before {
   background: var(--orange);
-  color: var(--navy-deep);
 }
 
-.levels h4,
+.program-block > .products li {
+  padding-block: 12px;
+  font-size: 1.12rem;
+}
+
+.program-block > .products li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.track .products {
+  margin-block: 10px;
+}
+
 .track h4 {
   font-size: 1.2rem;
 }
@@ -621,17 +711,24 @@
 
 /* One start that forks into two tracks */
 .track {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 20px 24px;
   border: 2px solid var(--navy);
   border-radius: 20px;
+  background: #fff;
 }
 
 .track h4 {
   width: fit-content;
 }
 
+.track .price {
+  margin-block-start: auto;
+}
+
 .track .text-link {
-  display: inline-block;
   margin-block-start: 8px;
 }
 
@@ -677,47 +774,19 @@
 }
 
 /* Parents */
-.parents-inner {
+.proof {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 64px;
+  gap: 18px;
+  margin-block: 24px;
 }
 
-.record {
-  margin-block-start: 28px;
-  padding: 24px;
-  border-radius: 20px;
-  background: #fff;
-}
-
-.record-tag {
-  color: var(--muted);
-}
-
-.record h3 {
-  margin-block-end: 14px;
+.proof h3 {
   font-size: 1.4rem;
 }
 
-.record dl {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 24px;
-}
-
-.record dt {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.record dd {
-  font-weight: 600;
-}
-
-.questions h3 {
-  margin-block-end: 8px;
-  font-size: 1.6rem;
+/* Questions */
+.questions h2 {
+  margin-block-end: 16px;
 }
 
 .questions details {
@@ -742,7 +811,7 @@
 
 /* Last call */
 .join {
-  background: var(--orange);
+  background: var(--peach);
   color: var(--navy-deep);
   text-align: center;
 }
@@ -784,19 +853,20 @@
     gap: 24px;
   }
 
-  .session-steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .camps {
     grid-template-columns: minmax(0, 520px);
     justify-content: center;
     gap: 48px;
   }
 
-  .parents-inner {
+  .halves {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 32px;
+  }
+
+  .halves .photo {
+    aspect-ratio: 3 / 2;
+    height: auto;
   }
 }
 
@@ -806,7 +876,7 @@
   }
 
   .lead-text {
-    margin-block: 10px 22px;
+    margin-block: 10px 6px;
     font-size: 1.08rem;
   }
 
@@ -826,25 +896,44 @@
     padding: 14px;
   }
 
-  .session-photo {
-    aspect-ratio: 4 / 3;
+  .stage-room {
+    aspect-ratio: 1;
   }
 
-  .seg {
-    font-size: 0.95rem;
+  .light-switch {
+    inset-block-end: 10px;
+    inset-inline-end: 12px;
+    padding: 4px 18px;
+    font-size: 1rem;
   }
 
-  .session-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+  .camps {
+    gap: 32px;
   }
 
-  .levels li {
-    grid-template-columns: 44px minmax(0, 1fr);
+  .camp {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 16px;
   }
 
-  .levels .price {
-    grid-column: 2;
+  .camp-photo {
+    height: 100%;
+    aspect-ratio: auto;
+    border-block-end-width: 6px;
+    border-radius: 20px;
+  }
+
+  .camp-body {
+    padding: 0;
+  }
+
+  .camp h3 {
+    font-size: 1.4rem;
+  }
+
+  .differences strong {
+    font-size: 1.4rem;
   }
 
   .track-fork {

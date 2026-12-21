@@ -5,22 +5,25 @@ import { Wordmark } from '../components/Wordmark'
 import {
   CAMPS,
   CAMP_FORMAT,
-  DISCOVER_LEVELS,
-  EMBEDDED_TERM_PRICES,
   PROGRAMS,
+  SUMMER_CAMPS,
   areCampsOpen,
+  type Program,
 } from '../data/offers'
 import { FAMILY_PHOTO, WORKSHOP_PHOTO, offerPhoto } from '../data/photos'
 import { whatsappLink } from '../data/whatsapp'
 import { Picker } from '../features/picker/Picker'
 
-const SESSION_STEPS = [
-  { name: 'الميزة', minutes: 5, text: 'تستلم حاجة مطلوبة: النور يولع لوحده في الضلمة.' },
-  { name: 'التحليل', minutes: 15, text: 'تقسّمها، وتعرف ناقصك إيه عشان تعملها.' },
-  { name: 'التعلّم', minutes: 25, text: 'تتعلم الناقص بس. مفيش شرح مالوش لازمة.' },
-  { name: 'البناء', minutes: 45, text: 'إيدك في الكود والأسلاك، والمدرب جنبك.' },
-  { name: 'الاختبار', minutes: 20, text: 'تجرّب وتصلّح. الميزة بتخلص لما تشتغل.' },
-  { name: 'العرض', minutes: 10, text: 'توري المجموعة عملت إيه، وليه بالطريقة دي.' },
+const DIFFERENCES = [
+  { usual: 'تتفرج على شرح', here: 'تبني بإيدك من أول يوم' },
+  { usual: 'رقم في قاعة زحمة', here: 'من 10 لـ 12 طالب، والمدرب جنبك' },
+  { usual: 'شهادة وخلاص', here: 'مشروع شغال توريه لأهلك' },
+]
+
+const PARENT_PROOF = [
+  { title: 'تقرير كل أسبوع', text: 'تعرف ابنك أو بنتك وصلوا لإيه، من غير ما تسأل.' },
+  { title: 'يوم عرض في آخر كل موديول', text: 'تحضر وتشوف المشروع شغال قدامك.' },
+  { title: 'سجل الصانع وشهادة', text: 'كل مشروع بيخلص بيتسجل باسمه، ومع كل موديول شهادة.' },
 ]
 
 const QUESTIONS = [
@@ -38,21 +41,39 @@ const QUESTIONS = [
   },
   {
     q: 'الكامب هيوصّل ابني لإيه؟',
-    a: 'الكامب جولة سريعة بمنتج واحد شغال، وبنعرف منه المستوى المناسب. بعده بيدخل البرنامج، و Discover مثلًا بيبدأ بالألعاب على Scratch قبل ما يوصل للروبوتات.',
+    a: 'الكامب جولة سريعة بمنتج واحد شغال، وبنعرف منه المستوى المناسب. بعده بيدخل البرنامج، وكل مرحلة فيه بتخلص بمنتج أكبر من اللي قبله.',
   },
   {
     q: 'الدفع إزاي؟',
-    a: 'شهري، بإنستاباي أو فودافون كاش أو تحويل بنكي. بترفع صورة الإيصال، والمكان بيتأكد بعد المراجعة. أي سعر مش مكتوب هنا بيتأكد معاك قبل ما تدفع.',
+    a: 'شهري، بإنستاباي أو فودافون كاش أو تحويل بنكي. بتبعت صورة الإيصال على واتساب، والمكان بيتأكد بعد المراجعة. أي سعر مش مكتوب هنا بيتأكد معاك قبل ما تدفع.',
   },
 ]
 
-const price = (amount: number) => amount.toLocaleString('en-US')
+const amount = (value: number) => value.toLocaleString('en-US')
+
+function Price({ range }: { range: Program['monthlyPrice'] }) {
+  if (!range) return <p className="price">السعر بيتأكد معاك قبل الدفع</p>
+  return (
+    <p className="price">
+      من <strong>{amount(range[0])}</strong> لـ <strong>{amount(range[1])}</strong> جنيه في الشهر
+    </p>
+  )
+}
+
+function Products({ of: program }: { of: Program }) {
+  return (
+    <ol className="products">
+      {program.products.map((product) => (
+        <li key={product}>{product}</li>
+      ))}
+    </ol>
+  )
+}
 
 export function LandingPage() {
   usePageTitle('صانع | SANEA: نتعلم لنصنع')
 
   const campsOpen = areCampsOpen()
-  const whatsapp = whatsappLink()
   const heroRef = useRef<HTMLElement>(null)
   const joinRef = useRef<HTMLElement>(null)
   const [showSticky, setShowSticky] = useState(false)
@@ -77,13 +98,13 @@ export function LandingPage() {
       <a className="skip-link" href="#main">
         روح للمحتوى
       </a>
-      <header className="bar bar-dark">
+      <header className="bar bar-sky">
         <div className="wrap bar-inner">
           <Wordmark />
           <nav className="bar-nav" aria-label="أقسام الصفحة">
             {campsOpen && <a href="#camps">الكامبات</a>}
-            <a href="#programs">البرامج والأسعار</a>
             <a href="#parents">لولي الأمر</a>
+            <a href="#programs">البرامج والأسعار</a>
           </nav>
           <Link className="button button-small" to="/register">
             سجّل
@@ -99,6 +120,9 @@ export function LandingPage() {
             </h1>
             <p className="lead-text">
               من 10 لـ 19 سنة، وكل شهر بتخلّص مشروع شغال بإيدك. قولنا عايز تبني إيه وهنوريك تبدأ منين.
+            </p>
+            <p className="parent-link">
+              <a href="#parents">إنت ولي أمر؟ شوف ابنك أو بنتك هيطلعوا بإيه</a>
             </p>
             <Picker />
           </div>
@@ -129,7 +153,6 @@ export function LandingPage() {
                       </p>
                       <h3>{camp.name}</h3>
                       <p className="camp-outcome">{camp.outcome}</p>
-                      <p className="camp-steps">{camp.steps.join(' ← ')}</p>
                       <p className="camp-where">{camp.where}</p>
                       <Link
                         className="button"
@@ -143,50 +166,62 @@ export function LandingPage() {
                 ))}
               </ul>
               <p className="deadline">التسجيل مفتوح لحد 15 يناير، الساعة 11 بالليل.</p>
+              <div className="summer">
+                <h3>جاي في الصيف</h3>
+                <ul>
+                  {SUMMER_CAMPS.map((camp) => (
+                    <li key={camp.name}>
+                      <strong>{camp.name}:</strong> {camp.outcome}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
         )}
 
-        <section id="session" className="section section-navy">
-          <div className="wrap">
-            <h2>ساعتين، وتطلع بحاجة جديدة شغالة</h2>
-            <p className="section-intro">أطول وقت في السيشن للبناء، مش للشرح.</p>
-            <img
-              className="photo session-photo"
-              src={WORKSHOP_PHOTO}
-              alt=""
-              width="1680"
-              height="720"
-              loading="lazy"
-            />
-            <div className="session-bar" aria-hidden="true">
-              {SESSION_STEPS.map((step, index) => (
-                <span key={step.name} style={{ flexGrow: step.minutes }} className={`seg seg-${index + 1}`}>
-                  {step.minutes}
-                </span>
-              ))}
+        <section id="parents" className="section section-sky">
+          <div className="wrap halves">
+            <div>
+              <h2>لولي الأمر: هتشوف النتيجة بعينك</h2>
+              <ul className="proof">
+                {PARENT_PROOF.map(({ title, text }) => (
+                  <li key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ul>
+              <a className="text-link" href={whatsappLink()} target="_blank" rel="noreferrer">
+                كلمنا على واتساب
+              </a>
             </div>
-            <ol className="session-steps">
-              {SESSION_STEPS.map((step, index) => (
-                <li key={step.name} className={`step-${index + 1}`}>
-                  <h3>
-                    {step.name}
-                    <span className="minutes">
-                      {step.minutes} {step.minutes <= 10 ? 'دقايق' : 'دقيقة'}
-                    </span>
-                  </h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
+            <img className="photo" src={FAMILY_PHOTO} alt="" width="1080" height="720" loading="lazy" />
           </div>
         </section>
 
-        <section id="programs" className="section">
+        <section id="different" className="section">
+          <div className="wrap halves">
+            <div>
+              <h2>هنا الموضوع مختلف</h2>
+              <ul className="differences">
+                {DIFFERENCES.map(({ usual, here }) => (
+                  <li key={here}>
+                    <s>{usual}</s>
+                    <strong>{here}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <img className="photo" src={WORKSHOP_PHOTO} alt="" width="1680" height="720" loading="lazy" />
+          </div>
+        </section>
+
+        <section id="programs" className="section section-tint">
           <div className="wrap">
-            <h2>البرامج والأسعار</h2>
+            <h2>هتبني إيه في كل برنامج؟</h2>
             <p className="section-intro">
-              سيشن لايف كل أسبوع، في مجموعة من 10 لـ 12 طالب. الموديولات الجاية من أسبوع 6 فبراير.
+              سيشن لايف كل أسبوع، وكل مرحلة بتخلص بمنتج شغال. الموديولات الجاية من أسبوع 6 فبراير.
             </p>
 
             <div className="program-block">
@@ -195,24 +230,12 @@ export function LandingPage() {
                 <p>
                   <bdi lang="en">SANEA Discover</bdi>: 6 مستويات، كل مستوى 3 شهور.
                 </p>
+                <Price range={PROGRAMS.discover.monthlyPrice} />
                 <Link className="button button-outline" to="/register?offer=discover">
                   سجّل في Discover
                 </Link>
               </div>
-              <ol className="levels">
-                {DISCOVER_LEVELS.map((level, index) => (
-                  <li key={level.name}>
-                    <span className="level-number">{index + 1}</span>
-                    <div>
-                      <h4>{level.name}</h4>
-                      <p>{level.builds}</p>
-                    </div>
-                    <p className="price">
-                      <strong>{price(level.price)}</strong> جنيه/شهر
-                    </p>
-                  </li>
-                ))}
-              </ol>
+              <Products of={PROGRAMS.discover} />
             </div>
 
             <div className="program-block">
@@ -225,8 +248,9 @@ export function LandingPage() {
                   <h4 lang="en" dir="ltr">
                     {PROGRAMS.fundamentals.name}
                   </h4>
-                  <p>{PROGRAMS.fundamentals.outcome}. موديول Basic وبعده Advanced.</p>
-                  <p className="price">السعر بيتأكد معاك قبل الدفع</p>
+                  <p>موديولين، من الصفر.</p>
+                  <Products of={PROGRAMS.fundamentals} />
+                  <Price range={PROGRAMS.fundamentals.monthlyPrice} />
                   <Link className="text-link" to="/register?offer=fundamentals">
                     ابدأ من هنا
                   </Link>
@@ -236,12 +260,9 @@ export function LandingPage() {
                     <h4 lang="en" dir="ltr">
                       {PROGRAMS['embedded-iot'].name}
                     </h4>
-                    <p>{PROGRAMS['embedded-iot'].outcome}. 3 ترمات، بعد كامب الأوضة الذكية أو Fundamentals Basic.</p>
-                    <p className="price">
-                      الترم الأول <strong>{price(EMBEDDED_TERM_PRICES[0])}</strong>، التاني{' '}
-                      <strong>{price(EMBEDDED_TERM_PRICES[1])}</strong>، التالت{' '}
-                      <strong>{price(EMBEDDED_TERM_PRICES[2])}</strong> جنيه في الشهر
-                    </p>
+                    <p>3 ترمات، بعد كامب الأوضة الذكية أو Fundamentals Basic.</p>
+                    <Products of={PROGRAMS['embedded-iot']} />
+                    <Price range={PROGRAMS['embedded-iot'].monthlyPrice} />
                     <Link className="text-link" to="/register?offer=embedded-iot">
                       سجّل في Embedded & IoT
                     </Link>
@@ -250,8 +271,9 @@ export function LandingPage() {
                     <h4 lang="en" dir="ltr">
                       {PROGRAMS.web.name}
                     </h4>
-                    <p>{PROGRAMS.web.outcome}. 3 ترمات، بعد Fundamentals Basic.</p>
-                    <p className="price">السعر بيتأكد معاك قبل الدفع</p>
+                    <p>3 ترمات، بعد Fundamentals Basic.</p>
+                    <Products of={PROGRAMS.web} />
+                    <Price range={PROGRAMS.web.monthlyPrice} />
                     <Link className="text-link" to="/register?offer=web">
                       سجّل اهتمامك بـ Web
                     </Link>
@@ -262,52 +284,18 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="parents" className="section section-tint">
-          <div className="wrap parents-inner">
-            <div>
-              <h2>لولي الأمر: هتشوف الدليل بعينك</h2>
-              <p className="section-intro">
-                كل مشروع ابنك أو بنتك بيعرضه بيتراجع مع المدرب، وممكن يدخل «سجل الصانع»: عمل إيه، واحتاج
-                مساعدة قد إيه، واتقيّم إزاي. ومع كل موديول شهادة.
-              </p>
-              <article className="record" aria-label="مثال توضيحي من سجل الصانع">
-                <p className="record-tag">مثال توضيحي</p>
-                <h3>نور بيولع لوحده في الضلمة</h3>
-                <dl>
-                  <div>
-                    <dt>المجال</dt>
-                    <dd>البناء</dd>
-                  </div>
-                  <div>
-                    <dt>المساعدة</dt>
-                    <dd>تلميحات بس</dd>
-                  </div>
-                  <div>
-                    <dt>شغال؟</dt>
-                    <dd>4 من 4</dd>
-                  </div>
-                  <div>
-                    <dt>فاهمه؟</dt>
-                    <dd>3 من 4</dd>
-                  </div>
-                </dl>
-              </article>
-            </div>
-            <div className="questions">
-              <img className="photo family-photo" src={FAMILY_PHOTO} alt="" width="1080" height="720" loading="lazy" />
-              <h3>أسئلة الأهالي</h3>
-              {QUESTIONS.map(({ q, a }) => (
-                <details key={q}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-              {whatsapp && (
-                <a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">
-                  عندك سؤال تاني؟ كلمنا على واتساب
-                </a>
-              )}
-            </div>
+        <section id="questions" className="section">
+          <div className="wrap narrow questions">
+            <h2>أسئلة الأهالي</h2>
+            {QUESTIONS.map(({ q, a }) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+            <a className="text-link" href={whatsappLink()} target="_blank" rel="noreferrer">
+              عندك سؤال تاني؟ كلمنا على واتساب
+            </a>
           </div>
         </section>
 

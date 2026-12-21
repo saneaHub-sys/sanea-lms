@@ -60,3 +60,11 @@ it('offers the program once camp registration has closed', () => {
     '/register?offer=discover',
   )
 })
+
+it('lets the visitor turn the light on in the smart room', () => {
+  show()
+  pick('16')
+  pick('جهاز ذكي')
+  fireEvent.click(screen.getByRole('button', { name: 'ولّع النور' }))
+  expect(screen.getByRole('button', { name: 'اطفي النور' })).toBeInTheDocument()
+})

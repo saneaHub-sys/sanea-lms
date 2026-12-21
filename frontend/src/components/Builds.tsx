@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { BuildId } from '../data/offers'
 
 /** Decorative: the words beside each drawing always name the product. */
@@ -95,30 +95,66 @@ function Terminal() {
   )
 }
 
+/** A bedroom at night. The visitor turns its light on. */
 function Room() {
+  const [lit, setLit] = useState(false)
   return (
-    <Frame>
-      <g className="part">
-        <path d="M70 400V150L320 40l250 110v250z" className="paper ink" />
-        <path d="M40 400h560" className="ink" />
-      </g>
-      <g className="part part-b">
-        <path d="M320 58v62" className="ink" />
-        <path d="M284 158a36 36 0 1 1 72 0c0 16-14 20-16 36h-40c-2-16-16-20-16-36z" className="orange" />
-        <path d="M250 158h-22M412 158h-22M268 112l-14-14M372 112l14-14" className="scan" />
-      </g>
-      <g className="part part-c">
-        <rect x="440" y="250" width="92" height="150" rx="6" className="navy" />
-        <circle cx="458" cy="328" r="6" className="orange" />
-        <rect x="250" y="286" width="140" height="70" rx="10" className="navy" />
-        <rect x="296" y="304" width="48" height="34" rx="4" className="paper" />
-        <circle cx="270" cy="321" r="7" className="orange" />
-        <text x="320" y="386" className="latin small" textAnchor="middle">ESP32</text>
-      </g>
-      <g className="part part-d">
-        <path d="M116 340v-52M136 356v-84M156 340v-52M176 350v-72M196 334v-40" className="scan" />
-      </g>
-    </Frame>
+    <>
+      <svg
+        className={lit ? 'build scene lit' : 'build scene'}
+        viewBox="0 0 640 640"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <rect width="640" height="640" className="wall" />
+        <rect y="548" width="640" height="92" className="floor" />
+
+        <g transform="translate(36 0)">
+          <rect x="58" y="92" width="168" height="196" rx="16" className="sky" />
+          <path d="M176 132a34 34 0 1 0 22 58a28 28 0 0 1-22-58z" className="paper" />
+          <circle cx="92" cy="140" r="4" className="paper" />
+          <circle cx="118" cy="206" r="3" className="paper" />
+          <circle cx="96" cy="250" r="4" className="paper" />
+          <path d="M142 92v196M58 190h168" className="window-bars" />
+          <rect x="58" y="92" width="168" height="196" rx="16" className="window-frame" />
+        </g>
+
+        <g className="light">
+          <path d="M352 178h116l128 370H224z" opacity="0.32" />
+          <ellipse cx="410" cy="548" rx="186" ry="16" opacity="0.5" />
+        </g>
+        <path d="M410 0v112" className="white-line thin" />
+        <circle cx="410" cy="180" r="26" className="bulb" />
+        <path d="M344 180c0-44 28-72 66-72s66 28 66 72z" className="orange" />
+
+        <rect x="520" y="250" width="120" height="10" rx="5" className="paper" />
+        <rect x="540" y="196" width="18" height="54" rx="3" className="orange" />
+        <rect x="562" y="206" width="16" height="44" rx="3" className="paper" />
+        <rect x="582" y="190" width="20" height="60" rx="3" className="pale" />
+
+        <path d="M262 424l-14 124M560 424l14 124" className="white-line" />
+        <rect x="226" y="410" width="372" height="18" rx="9" className="paper" />
+        <rect x="428" y="312" width="142" height="92" rx="10" className="navy" />
+        <path d="M450 340h54M450 358h82M450 376h38" className="screen-text" />
+        <rect x="412" y="400" width="174" height="11" rx="5" className="steel" />
+
+        <circle cx="292" cy="396" r="15" className="navy" />
+        <circle cx="354" cy="396" r="15" className="navy" />
+        <rect x="274" y="344" width="98" height="44" rx="12" className="orange" />
+        <rect x="292" y="298" width="62" height="42" rx="12" className="paper" />
+        <circle cx="311" cy="319" r="6" className="navy" />
+        <circle cx="336" cy="319" r="6" className="navy" />
+        <path d="M323 298v-18" className="white-line thin" />
+        <circle cx="323" cy="276" r="7" className="orange" />
+
+        <rect x="54" y="470" width="140" height="78" rx="18" className="pale" />
+        <rect x="66" y="446" width="76" height="42" rx="18" className="paper" />
+        <path d="M60 548v-84M194 548v-50" className="white-line" />
+      </svg>
+      <button className="light-switch" type="button" onClick={() => setLit(!lit)}>
+        {lit ? 'اطفي النور' : 'ولّع النور'}
+      </button>
+    </>
   )
 }
 

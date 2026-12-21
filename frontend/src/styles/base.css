@@ -1,15 +1,15 @@
 :root {
-  --navy: #022d6d;
-  --navy-deep: #011f4c;
-  --orange: #fe7c15;
-  --cyan: #33d6ff;
-  --purple: #a99dff;
-  --yellow: #ffd166;
+  --navy: #2f4f80;
+  --navy-deep: #223a60;
+  --orange: #f2a365;
+  --blue: #d6e2f1;
+  --peach: #f8e3d0;
+  --sky: #e9f0f8;
   --display: 'Baloo Bhaijaan 2 Variable', 'Rubik Variable', Tahoma, sans-serif;
-  --ink: #14233b;
+  --ink: #2a3a52;
   --muted: #4c5b73;
   --line: #cfd7e3;
-  --tint: #f5f6f8;
+  --tint: #f4f7fb;
   --steel: #b9c6d9;
   --danger: #b3261e;
   --radius: 16px;
@@ -74,7 +74,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -129,11 +129,11 @@ button {
 }
 
 .button:hover {
-  background: #ff9440;
+  background: #f5b27d;
 }
 
 .button:active {
-  background: #ec6c06;
+  background: #e8924f;
 }
 
 .button:focus-visible {
@@ -183,15 +183,9 @@ button {
   border-block-end: 1px solid var(--line);
 }
 
-.bar-dark {
-  background: var(--navy);
+.bar-sky {
+  background: var(--sky);
   border-color: transparent;
-}
-
-.bar-dark .wordmark,
-.bar-dark .bar-nav a,
-.bar-dark .bar-nav a:hover {
-  color: #fff;
 }
 
 .bar-inner {
