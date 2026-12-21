@@ -1,0 +1,225 @@
+.register {
+  padding-block: 40px 72px;
+}
+
+.register h1 {
+  font-size: 1.9rem;
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 16px 28px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+}
+
+.chosen p {
+  flex: 1;
+}
+
+.chosen-photo {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.chosen strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.chosen span {
+  font-size: 0.95rem;
+}
+
+.chosen .text-link {
+  flex: none;
+  color: #fff;
+}
+
+.age-note {
+  margin-block-end: 22px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: #fff1e4;
+}
+
+.age-note .button-plain {
+  margin-block-start: 10px;
+  padding: 8px 18px;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+  margin-block: 20px 32px;
+}
+
+.progress li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-start: 10px;
+  border-block-start: 4px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.progress .done {
+  border-color: var(--navy);
+}
+
+.progress .current {
+  border-color: var(--orange);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.register h2 {
+  margin-block-end: 20px;
+  font-size: 1.35rem;
+}
+
+.register h2:focus {
+  outline: none;
+}
+
+.field {
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-block-end: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.control {
+  position: relative;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px;
+  border: 1.5px solid #7f8da3;
+  border-radius: 12px;
+  background: #fff;
+  /* Keeps the label visible below the sticky header on focus. */
+  scroll-margin-block-start: 48px;
+}
+
+/* Left-to-right values still sit at the reading edge of the RTL form. */
+.field input[dir='ltr'] {
+  text-align: right;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--navy);
+  outline: 3px solid rgb(242 163 101 / 55%);
+  outline-offset: 0;
+  border-radius: 12px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.field .control:has(.reveal) input {
+  padding-left: 84px;
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.date-parts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.2fr;
+  gap: 10px;
+}
+
+.hint {
+  margin-block-start: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.field-error {
+  margin-block-start: 6px;
+  color: var(--danger);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.form-error {
+  margin-block-end: 20px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--danger);
+  border-radius: 12px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.privacy {
+  margin-block-end: 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-actions .button {
+  flex: 1;
+}
+
+.button-plain {
+  padding: 12px 24px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}

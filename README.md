@@ -31,7 +31,22 @@ Student · Instructor / Co-instructor · Program Lead · Operations Manager
 ## Repository layout
 
 ```
-docs/   Product specification and design references
+docs/       Product specification and API contracts
+frontend/   React + Vite app: landing page and student registration
 ```
 
-Application code (`frontend/`, `backend/`) will be added as development starts.
+`backend/` will be added once the backend technology is confirmed.
+
+## Run the frontend
+
+Needs Node.js 22 or newer.
+
+```
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build
+```
+
+In development, registration uses an in-memory mock: no real account is created, and a reload clears it. Use `taken@example.com` to see the duplicate-email error. Camps, programs, prices and dates shown on the site live in `frontend/src/data/offers.ts`. Add `?src=tiktok` (or any channel name) to links you share, so each registration records where it came from. To connect a real backend, see [`docs/api/student-registration.md`](docs/api/student-registration.md).
