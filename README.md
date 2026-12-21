@@ -49,4 +49,4 @@ npm test
 npm run build
 ```
 
-In development, registration uses an in-memory mock: no real account is created, and a reload clears it. Use `taken@example.com` to see the duplicate-email error. To connect a real backend, see [`docs/api/student-registration.md`](docs/api/student-registration.md).
+In development, registration uses an in-memory mock: no real account is created, and a reload clears it. Use `taken@example.com` to see the duplicate-email error. Camps, programs, prices and dates shown on the site live in `frontend/src/data/offers.ts`. Add `?src=tiktok` (or any channel name) to links you share, so each registration records where it came from. To connect a real backend, see [`docs/api/student-registration.md`](docs/api/student-registration.md).

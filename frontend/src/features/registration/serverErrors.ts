@@ -34,12 +34,12 @@ export function toFormErrors(error: ApiError): FormErrors {
 export function toSummary(error: unknown): string {
   switch ((error as ApiError)?.code) {
     case 'NETWORK':
-      return 'تعذّر الاتصال. بياناتك ما زالت هنا؛ تأكد من الإنترنت ثم حاول مرة أخرى.'
+      return 'مفيش اتصال. بياناتك لسه هنا، اتأكد من النت وجرّب تاني.'
     case 'RATE_LIMITED':
-      return 'محاولات كثيرة في وقت قصير. انتظر دقائق ثم حاول مرة أخرى.'
+      return 'محاولات كتير ورا بعض. استنى كام دقيقة وجرّب تاني.'
     case 'NOT_CONFIGURED':
-      return 'التسجيل غير متاح حاليًا، ولم يتم إنشاء الحساب.'
+      return 'التسجيل مش متاح دلوقتي، والحساب متعملش.'
     default:
-      return 'لم نتمكن من إنشاء الحساب. بياناتك ما زالت هنا؛ حاول مرة أخرى بعد قليل.'
+      return 'معرفناش نعمل الحساب. بياناتك لسه هنا، جرّب تاني بعد شوية.'
   }
 }

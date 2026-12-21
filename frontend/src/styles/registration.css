@@ -6,6 +6,46 @@
   font-size: 1.9rem;
 }
 
+.chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block: 16px 28px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+}
+
+.chosen strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.chosen span {
+  font-size: 0.95rem;
+}
+
+.chosen .text-link {
+  flex: none;
+  color: #fff;
+}
+
+.age-note {
+  margin-block-end: 22px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: #fff1e4;
+}
+
+.age-note .button-plain {
+  margin-block-start: 10px;
+  padding: 8px 18px;
+}
+
 .progress {
   display: flex;
   gap: 8px;
@@ -73,7 +113,7 @@
   min-height: 50px;
   padding: 8px 14px;
   border: 1.5px solid #7f8da3;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #fff;
   /* Keeps the label visible below the sticky header on focus. */
   scroll-margin-block-start: 48px;
@@ -89,7 +129,7 @@
   border-color: var(--navy);
   outline: 3px solid rgb(254 124 21 / 55%);
   outline-offset: 0;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .field [aria-invalid='true'] {
@@ -140,7 +180,7 @@
   margin-block-end: 20px;
   padding: 12px 16px;
   border: 1.5px solid var(--danger);
-  border-radius: 8px;
+  border-radius: 12px;
   color: var(--danger);
   font-weight: 600;
 }

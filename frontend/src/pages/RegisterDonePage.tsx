@@ -1,11 +1,16 @@
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
+import { findOffer } from '../data/offers'
+import { whatsappLink } from '../data/whatsapp'
 
 export function RegisterDonePage() {
-  usePageTitle('تم إنشاء الحساب | صانع')
-  const email = (useLocation().state as { email?: string } | null)?.email
-  if (!email) return <Navigate to="/register" replace />
+  usePageTitle('حسابك جاهز | صانع')
+  const state = useLocation().state as { email?: string; offerId?: string } | null
+  if (!state?.email) return <Navigate to="/register" replace />
+
+  const offer = findOffer(state.offerId ?? null)
+  const whatsapp = whatsappLink(offer)
 
   return (
     <>
@@ -15,15 +20,25 @@ export function RegisterDonePage() {
         </div>
       </header>
       <main className="wrap narrow message-page">
-        <h1>تم إنشاء حساب الطالب</h1>
+        <h1>حسابك جاهز</h1>
         <p>
-          بريد الدخول هو <bdi className="email">{email}</bdi>. احتفظ به وبكلمة المرور.
+          هتدخل بالإيميل ده: <bdi className="email">{state.email}</bdi>
         </p>
-        <h2>الخطوة التالية</h2>
-        <p>اختيار البرنامج أو الفصل المناسب، ثم رفع إيصال الدفع ليراجعه فريق صانع.</p>
-        <Link className="button" to="/#programs">
-          تعرّف على البرامج
-        </Link>
+        <h2>فاضل إيه؟</h2>
+        <ol className="next-steps">
+          <li>{offer ? `اختيارك: ${offer.name}، ${offer.when}.` : 'اختار الكامب أو البرنامج.'}</li>
+          <li>ادفع بإنستاباي أو فودافون كاش أو تحويل بنكي، وارفع صورة الإيصال.</li>
+          <li>فريق صانع بيراجع الإيصال، وبعدها مكانك بيتأكد.</li>
+        </ol>
+        {whatsapp ? (
+          <a className="button" href={whatsapp} target="_blank" rel="noreferrer">
+            كمّل معانا على واتساب
+          </a>
+        ) : (
+          <Link className="button" to={offer ? '/' : '/#picker'}>
+            {offer ? 'ارجع للصفحة الرئيسية' : 'اختار هتبني إيه'}
+          </Link>
+        )}
       </main>
     </>
   )

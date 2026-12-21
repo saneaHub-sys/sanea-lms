@@ -21,6 +21,13 @@ export interface RegisterStudentRequest {
     email: string
     password: string
   }
+  /** What brought the student here. Not an enrollment and grants no access. */
+  interest: {
+    /** An id from src/data/offers.ts, or null when none was chosen. */
+    offerId: string | null
+    /** The ?src= or utm_source of the visit, for counting sign-ups per channel. */
+    source: string | null
+  }
 }
 
 export interface RegisterStudentResponse {

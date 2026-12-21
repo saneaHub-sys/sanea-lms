@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { registerStudent } from '../api/client'
 import { ApiError } from '../api/contracts'
 import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
+import { alternativeFor, findOffer, fitsAge } from '../data/offers'
+import { getSource } from '../data/source'
 import { BirthDateField, TextField } from '../features/registration/Fields'
 import { toFormErrors, toSummary } from '../features/registration/serverErrors'
 import {
   EMPTY_FORM,
   MIN_PASSWORD_LENGTH,
   STEP_FIELDS,
+  ageOn,
   needsOwnPhone,
   toRequest,
   validate,
@@ -29,7 +32,7 @@ const newKey = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
 
 export function RegisterPage() {
-  usePageTitle('إنشاء حساب طالب | صانع')
+  usePageTitle('اعمل حسابك | صانع')
 
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -56,7 +59,18 @@ export function RegisterPage() {
     if (hasErrorIn(previous, clientErrors)) step = previous
   }
 
-  const goTo = (next: number) => setSearchParams(next === 0 ? {} : { step: String(next + 1) })
+  const updateParam = (name: string, value: string | null, options?: { replace: boolean }) => {
+    const params = new URLSearchParams(searchParams)
+    if (value === null) params.delete(name)
+    else params.set(name, value)
+    setSearchParams(params, options)
+  }
+  const goTo = (next: number) => updateParam('step', next === 0 ? null : String(next + 1))
+
+  const offer = findOffer(searchParams.get('offer'))
+  const age = ageOn(form.dateOfBirth, new Date())
+  const outsideAge = offer && !Number.isNaN(age) && !fitsAge(offer, age)
+  const alternative = outsideAge ? alternativeFor(offer, age) : undefined
 
   // Changing the URL re-renders later than local state, so the error to focus
   // waits here until its step is on screen.
@@ -97,7 +111,7 @@ export function RegisterPage() {
     const firstInvalid = STEP_FIELDS.findIndex((_, index) => hasErrorIn(index, errors))
     if (firstInvalid !== -1) return showErrorsOn(firstInvalid)
 
-    const request = toRequest(form)
+    const request = toRequest(form, { offerId: offer?.id ?? null, source: getSource() })
     const body = JSON.stringify(request)
     if (lastAttempt.current.body !== body) lastAttempt.current = { body, key: newKey() }
 
@@ -106,7 +120,7 @@ export function RegisterPage() {
     setSummary('')
     try {
       const { email } = await registerStudent(request, lastAttempt.current.key)
-      navigate('/register/done', { replace: true, state: { email } })
+      navigate('/register/done', { replace: true, state: { email, offerId: offer?.id } })
     } catch (error) {
       const fieldErrors = error instanceof ApiError ? toFormErrors(error) : {}
       const target = STEP_FIELDS.findIndex((_, index) => hasErrorIn(index, fieldErrors))
@@ -140,7 +154,30 @@ export function RegisterPage() {
       </header>
 
       <main className="wrap narrow register">
-        <h1>إنشاء حساب طالب</h1>
+        <h1>{offer ? 'يلا نسجّلك' : 'اعمل حسابك'}</h1>
+
+        <section className="chosen" aria-label="اختيارك">
+          {offer ? (
+            <>
+              <p>
+                <strong>{offer.name}</strong>
+                <span>
+                  {offer.when} · {offer.where}
+                </span>
+              </p>
+              <Link className="text-link" to="/#picker">
+                غيّر
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>لسه مخترتش كامب أو برنامج. تقدر تكمّل وتختار بعدين.</p>
+              <Link className="text-link" to="/#picker">
+                اختار دلوقتي
+              </Link>
+            </>
+          )}
+        </section>
 
         <ol className="progress" aria-label="خطوات التسجيل">
           {STEP_TITLES.map((title, index) => (
@@ -165,14 +202,35 @@ export function RegisterPage() {
 
           {step === 0 && (
             <>
-              <TextField {...field('studentNameAr')} label="اسم الطالب بالعربية" hint="الاسم كاملًا كما تريده على الشهادة." />
-              <TextField {...field('studentNameEn')} label="اسم الطالب بالإنجليزية" ltr />
+              <TextField {...field('studentNameAr')} label="اسم الطالب بالعربي" hint="الاسم كامل زي ما تحبه يتكتب على الشهادة." />
+              <TextField {...field('studentNameEn')} label="اسم الطالب بالإنجليزي" ltr />
               <BirthDateField
                 label="تاريخ ميلاد الطالب"
                 value={form.dateOfBirth}
                 onChange={change}
                 error={field('dateOfBirth').error}
               />
+              <div aria-live="polite">
+                {outsideAge && (
+                  <div className="age-note">
+                    <p>
+                      {offer.name} من {offer.minAge} لـ {offer.maxAge} سنة.
+                      {alternative
+                        ? ` الأنسب لسنك: ${alternative.name}.`
+                        : ' برامجنا من 10 لـ 19 سنة.'}
+                    </p>
+                    {alternative && (
+                      <button
+                        type="button"
+                        className="button-plain"
+                        onClick={() => updateParam('offer', alternative.id, { replace: true })}
+                      >
+                        غيّر لـ {alternative.name}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
               <TextField
                 {...field('studentPhone')}
                 label="رقم واتساب الطالب"
@@ -181,8 +239,8 @@ export function RegisterPage() {
                 optional={!ownPhone}
                 hint={
                   ownPhone
-                    ? 'الطالب أكبر من 15 سنة، لذلك نحتاج رقمًا خاصًا به غير رقم ولي الأمر.'
-                    : 'حتى سن 15 سنة يمكن تركه فارغًا أو كتابة رقم ولي الأمر.'
+                    ? 'أكبر من 15 سنة، فمحتاجين رقمك إنت غير رقم ولي الأمر.'
+                    : 'لحد سن 15 ممكن تسيبه فاضي أو تكتب رقم ولي الأمر.'
                 }
               />
             </>
@@ -190,16 +248,16 @@ export function RegisterPage() {
 
           {step === 1 && (
             <>
-              <TextField {...field('parentNameAr')} label="اسم ولي الأمر بالعربية" />
-              <TextField {...field('parentNameEn')} label="اسم ولي الأمر بالإنجليزية" ltr />
+              <TextField {...field('parentNameAr')} label="اسم ولي الأمر بالعربي" />
+              <TextField {...field('parentNameEn')} label="اسم ولي الأمر بالإنجليزي" ltr />
               <TextField
                 {...field('parentPhone')}
                 label="رقم واتساب ولي الأمر"
                 type="tel"
                 ltr
-                hint="يمكن استخدام الرقم نفسه لأكثر من ابن."
+                hint="نفس الرقم ينفع لأكتر من أخ."
               />
-              <TextField {...field('parentEmail')} label="بريد ولي الأمر" type="email" ltr />
+              <TextField {...field('parentEmail')} label="إيميل ولي الأمر" type="email" ltr />
             </>
           )}
 
@@ -207,29 +265,29 @@ export function RegisterPage() {
             <>
               <TextField
                 {...field('email')}
-                label="بريد الطالب"
+                label="إيميل الطالب"
                 type="email"
                 autoComplete="username"
                 ltr
-                hint="يستخدمه الطالب لتسجيل الدخول. لكل طالب بريد مختلف."
+                hint="هتدخل بيه على حسابك. كل طالب ليه إيميل لوحده."
               />
               <TextField
                 {...field('password')}
-                label="كلمة المرور"
+                label="كلمة السر"
                 type="password"
                 autoComplete="new-password"
                 ltr
-                hint={`${MIN_PASSWORD_LENGTH} أحرف على الأقل.`}
+                hint={`${MIN_PASSWORD_LENGTH} حروف على الأقل.`}
               />
               <TextField
                 {...field('passwordConfirm')}
-                label="تأكيد كلمة المرور"
+                label="أكّد كلمة السر"
                 type="password"
                 autoComplete="new-password"
                 ltr
               />
               <p className="privacy">
-                يطّلع على هذه البيانات الطالب، وفريق صانع المسؤول عن دراسته وتسجيله فقط.
+                البيانات دي بيشوفها الطالب، وفريق صانع المسؤول عن دراسته وتسجيله بس.
               </p>
             </>
           )}
@@ -238,11 +296,11 @@ export function RegisterPage() {
 
           <div className="form-actions">
             <button className="button" type="submit" aria-disabled={submitting}>
-              {step < LAST_STEP ? 'التالي' : submitting ? 'جارٍ إنشاء الحساب…' : 'إنشاء الحساب'}
+              {step < LAST_STEP ? 'كمّل' : submitting ? 'بنعمل الحساب…' : 'اعمل الحساب'}
             </button>
             {step > 0 && !submitting && (
               <button className="button-plain" type="button" onClick={() => goTo(step - 1)}>
-                السابق
+                ارجع
               </button>
             )}
           </div>

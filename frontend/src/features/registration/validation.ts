@@ -44,20 +44,20 @@ export const MIN_PASSWORD_LENGTH = 8
 export const MAX_AGE_SHARING_PARENT_PHONE = 15
 
 export const messages = {
-  required: 'هذا الحقل مطلوب.',
-  arabicName: 'اكتب الاسم بحروف عربية.',
-  englishName: 'اكتب الاسم بحروف إنجليزية.',
+  required: 'الخانة دي مطلوبة.',
+  arabicName: 'اكتب الاسم بحروف عربي.',
+  englishName: 'اكتب الاسم بحروف إنجليزي.',
   dateIncomplete: 'اختر اليوم والشهر والسنة.',
-  dateInvalid: 'هذا التاريخ غير صحيح. راجع اليوم والشهر.',
-  dateFuture: 'تاريخ الميلاد لا يمكن أن يكون في المستقبل.',
-  phone: 'اكتب رقمًا صحيحًا، مثل 01012345678، أو رقمًا دوليًا يبدأ بـ +.',
-  studentPhoneRequired: 'رقم الطالب مطلوب لمن هم أكبر من 15 سنة.',
-  phonesMatch: 'الطالب أكبر من 15 سنة، لذلك يجب أن يختلف رقمه عن رقم ولي الأمر.',
-  email: 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.',
-  emailTaken: 'يوجد حساب بهذا البريد. استخدم بريدًا آخر للطالب.',
-  passwordShort: `كلمة المرور يجب ألا تقل عن ${MIN_PASSWORD_LENGTH} أحرف.`,
-  passwordMismatch: 'كلمتا المرور غير متطابقتين.',
-  invalid: 'راجع هذا الحقل.',
+  dateInvalid: 'التاريخ ده مش موجود. راجع اليوم والشهر.',
+  dateFuture: 'تاريخ الميلاد مينفعش يكون في المستقبل.',
+  phone: 'اكتب رقم صحيح زي 01012345678، أو رقم دولي يبدأ بـ +.',
+  studentPhoneRequired: 'رقم الطالب مطلوب لو أكبر من 15 سنة.',
+  phonesMatch: 'الطالب أكبر من 15 سنة، فلازم رقمه يكون غير رقم ولي الأمر.',
+  email: 'اكتب إيميل صحيح زي name@example.com.',
+  emailTaken: 'فيه حساب بالإيميل ده. استخدم إيميل تاني للطالب.',
+  passwordShort: `كلمة السر لازم تكون ${MIN_PASSWORD_LENGTH} حروف على الأقل.`,
+  passwordMismatch: 'كلمتين السر مش زي بعض.',
+  invalid: 'راجع الخانة دي.',
 } as const
 
 function parseDate(iso: string) {
@@ -148,7 +148,10 @@ export function validate(form: RegistrationForm, today = new Date()): FormErrors
 }
 
 /** Expects a form that `validate` accepts. */
-export function toRequest(form: RegistrationForm): RegisterStudentRequest {
+export function toRequest(
+  form: RegistrationForm,
+  interest: RegisterStudentRequest['interest'],
+): RegisterStudentRequest {
   const name = (value: string) => value.trim().replace(/\s+/g, ' ')
   return {
     student: {
@@ -164,5 +167,6 @@ export function toRequest(form: RegistrationForm): RegisterStudentRequest {
       email: form.parentEmail.trim(),
     },
     account: { email: form.email.trim(), password: form.password },
+    interest,
   }
 }

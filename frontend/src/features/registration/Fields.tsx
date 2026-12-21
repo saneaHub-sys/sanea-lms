@@ -59,7 +59,7 @@ export function TextField({
     <div className="field">
       <label htmlFor={id}>
         {label}
-        {optional && <span className="optional"> (اختياري)</span>}
+        {optional && <span className="optional"> (لو حابب)</span>}
       </label>
       <div className="control">
         <input
@@ -79,9 +79,9 @@ export function TextField({
             type="button"
             className="reveal"
             onClick={() => setRevealed((shown) => !shown)}
-            aria-label={`${revealed ? 'إخفاء' : 'إظهار'} ${label}`}
+            aria-label={`${revealed ? 'اخفي' : 'اظهر'} ${label}`}
           >
-            {revealed ? 'إخفاء' : 'إظهار'}
+            {revealed ? 'اخفي' : 'اظهر'}
           </button>
         )}
       </div>

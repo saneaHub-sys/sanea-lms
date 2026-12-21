@@ -8,6 +8,7 @@ Status: proposed by the frontend, to be agreed with the backend developer. The t
 | --- | --- |
 | `VITE_API_URL` | Base URL of the backend, for example `https://api.example.com/v1` |
 | `VITE_USE_MOCK_API` | `true` uses the in-memory mock. Set only in `.env.development` |
+| `VITE_WHATSAPP_NUMBER` | Team WhatsApp number with country code. WhatsApp links stay hidden until it is set |
 
 A production build without `VITE_API_URL` tells the visitor that registration is unavailable. It never pretends to succeed.
 
@@ -29,11 +30,14 @@ Header `Idempotency-Key`: unchanged when the same details are retried. The serve
     "phone": "+201012345678",
     "email": "parent@example.com"
   },
-  "account": { "email": "omar@example.com", "password": "…" }
+  "account": { "email": "omar@example.com", "password": "…" },
+  "interest": { "offerId": "mini-maker-camp", "source": "tiktok" }
 }
 ```
 
 Phones are E.164. `student.phone` is `null` when left empty.
+
+`interest` records what the student chose on the landing page and which channel brought them (`?src=` or `utm_source`). Either value may be `null`. It is not an enrollment and must not grant access to any content. Treat both as untrusted text.
 
 | Response | Body |
 | --- | --- |

@@ -3,7 +3,7 @@ import { usePageTitle } from '../components/usePageTitle'
 import { Wordmark } from '../components/Wordmark'
 
 export function NotFoundPage() {
-  usePageTitle('الصفحة غير موجودة | صانع')
+  usePageTitle('الصفحة مش موجودة | صانع')
   return (
     <>
       <header className="bar">
@@ -12,10 +12,10 @@ export function NotFoundPage() {
         </div>
       </header>
       <main className="wrap narrow message-page">
-        <h1>هذه الصفحة غير موجودة</h1>
-        <p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح.</p>
+        <h1>الصفحة دي مش موجودة</h1>
+        <p>ممكن اللينك اتغيّر أو اتكتب غلط.</p>
         <Link className="button" to="/">
-          العودة إلى الصفحة الرئيسية
+          ارجع للصفحة الرئيسية
         </Link>
       </main>
     </>
