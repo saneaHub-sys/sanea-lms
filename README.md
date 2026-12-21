@@ -1,0 +1,37 @@
+# SANA3 | صانع — Learning Management Platform (MVP)
+
+SANA3 is an Arabic-first learning platform for structured educational programs: videos, learning materials, lesson quizzes, practical tasks, module assessments, semester graduation projects, live sessions and certificates.
+
+The full MVP specification is in [`docs/SANA3_MVP_Functional_Requirements_Frontend_Specification.pdf`](docs/SANA3_MVP_Functional_Requirements_Frontend_Specification.pdf) (v0.1, discovery decisions through 13 December 2026).
+
+## Key decisions
+
+- **Frontend:** React + Vite (confirmed)
+- **Backend:** not yet confirmed; keep implementation technology-neutral
+- **Language:** Arabic-first, RTL mandatory; data model supports Arabic and English content
+- **Learning hierarchy:** Program → Semester → Module → Lesson (sequential, no branching)
+
+## MVP scope
+
+Included:
+- Email/password login, password reset, student and parent contact data
+- Manual payment evidence upload with human review by Operations Managers
+- Sequential programs, semesters, modules and lessons with progression rules
+- Quizzes, assessments, task submissions, instructor grading and revision
+- Individual semester graduation projects
+- Module, semester and program PDF certificates with verification links/codes
+- Zoom integration target with external-link fallback
+
+Not included: parent portal, online payment gateway, mandatory email verification, branching paths, team graduation projects, Google Meet embedding, video watch-time enforcement.
+
+## Roles
+
+Student · Instructor / Co-instructor · Program Lead · Operations Manager
+
+## Repository layout
+
+```
+docs/   Product specification and design references
+```
+
+Application code (`frontend/`, `backend/`) will be added as development starts.
